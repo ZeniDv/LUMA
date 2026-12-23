@@ -1,0 +1,34 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f2,#17161b);--surface:light-dark(#fff,#211f27);
+--text:light-dark(#24222a,#f3efe8);--muted:light-dark(#66616f,#aaa4b3);
+--accent:light-dark(#6b55a8,#bba8ec);--line:light-dark(#e2ddE8,#34313d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;
+max-width:34rem;margin:auto;padding:env(safe-area-inset-top) 20px calc(96px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main:focus{outline:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:var(--muted)}
+header a{padding:8px 0}
+.brand,h1,h2{font-family:Georgia,serif;font-weight:400}
+.brand{font-size:1.5rem;color:var(--accent)}
+h1{font-size:2rem;line-height:1.2;margin:24px 0 8px}
+h2{font-size:1.4rem}
+p{color:var(--muted)}
+.door{display:block;margin-top:16px;padding:28px 22px;background:var(--surface);border:1px solid var(--line)}
+.door.i{border-radius:80px 16px 16px 16px}
+.door.w{border-radius:16px 16px 80px 16px}
+.door:active{border-color:var(--accent)}
+ul{list-style:none;padding:0;margin-top:20px}
+li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+li span{color:var(--muted);font-size:.85rem}
+fieldset{border:0;padding:0;margin-top:24px}
+label{display:flex;gap:12px;align-items:center;min-height:48px}
+input{accent-color:var(--accent);width:20px;height:20px}
+button{margin-top:20px;font:inherit;padding:12px 20px;border:0;border-radius:12px;background:var(--accent);color:var(--bg)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:18px;color:var(--muted)}
+nav a[aria-current]{color:var(--accent);box-shadow:inset 0 2px var(--accent)}
+@media(prefers-reduced-motion:no-preference){main{transition:opacity .2s}main.in{opacity:0;transition:none}}
